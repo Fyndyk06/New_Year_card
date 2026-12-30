@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Волшебное Рождество — Открытка</title>
+    <!-- Шрифты с поддержкой кириллицы -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* ================= СЦЕНА НА ВЕСЬ ЭКРАН ================= */
+        .stage {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Фон зимнего ночного города/замка */
+            background: 
+                radial-gradient(circle at 50% 45%, rgba(35, 65, 95, 0.55) 0%, rgba(12, 14, 18, 0.92) 75%),
+                url('fon-novogod.jpg') center/cover no-repeat;
+        }
+
+        /* Виньетка по краям */
+        .stage::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.95);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Золотые/снежные частицы */
+        .particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: #f5d78e;
+            box-shadow: 0 0 8px #f5d78e;
+            opacity: 0.7;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-120px) scale(0.5); opacity: 0; }
+        }
+
+        /* ================= СЦЕНА 1: ЗАКРЫТОЕ ПИСЬМО + СОВА ================= */
+        .scene-1 {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+            width: 100%;
+            max-width: 950px;
+            padding: 45px 20px 25px;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .scene-1.hidden {
+            opacity: 0;
+            transform: scale(0.92);
+            pointer-events: none;
+            position: absolute;
+        }
+
+        .hero-text {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 4.5vw, 56px);
+            font-weight: 700;
+            color: #dfb160;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9), 0 0 25px rgba(223, 177, 96, 0.25);
+            margin-bottom: 12px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(13px, 1.4vw, 16px);
+            color: #e6e6e6;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+            margin-bottom: 24px;
+        }
+
+        .btn-gold {
+            background: linear-gradient(180deg, #f3ca77 0%, #d49e42 100%);
+            color: #1f1608;
+            border: none;
+            padding: 13px 28px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 7px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(212, 158, 66, 0.45);
+            transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(243, 202, 119, 0.65);
+            filter: brightness(1.06);
+        }
+
+        .btn-gold:active {
+            transform: translateY(0);
+        }
+
+        /* Сова и Конверт (SVG) */
+        .owl-envelope-wrap {
+            position: relative;
+            width: clamp(280px, 48vw, 520px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: auto;
+            margin-bottom: 160px;
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.85));
+            animation: hoverOwl 4s ease-in-out infinite;
+        }
+
+        .sovaSconvertomOlw {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        @keyframes hoverOwl {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ================= СЦЕНА 2: ОТКРЫТОЕ ПИСЬМО ================= */
+        .scene-2 {
+            position: absolute;
+            inset: 0;
+            z-index: 6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.95);
+            transition: opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s;
+        }
+
+        .scene-2.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        /* Контейнер открытого конверта и пергамента */
+        .letter-container {
+            position: relative;
+            width: min(580px, 92vw);
+            height: min(740px, 88vh);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        /* Пергамент */
+        .parchment {
+            position: relative;
+            width: 92%;
+            height: 150%;
+            background: 
+                radial-gradient(circle at 50% 30%, #fcf4dc 0%, #efe0bc 65%, #dcc696 100%);
+            border-radius: 6px;
+            padding: 55px 42px 90px;
+            box-shadow: 
+                0 20px 50px rgba(0,0,0,0.8),
+                inset 0 0 40px rgba(150, 110, 50, 0.25);
+            border: 2px solid #c9a255;
+            outline: 4px solid rgba(201, 162, 85, 0.25);
+            outline-offset: -10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            z-index: 2;
+            transform: translateY(95px);
+            animation: riseLetter 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            overflow-y: auto;
+        }
+
+        @keyframes riseLetter {
+            0% { transform: translateY(180px); opacity: 0.3; }
+            100% { transform: translateY(-40px); opacity: 1; }
+        }
+
+        /* Декоративная золотая рамка внутри пергамента */
+        .parchment::before {
+            content: '';
+            position: absolute;
+            inset: 16px;
+            border: 2px solid rgba(185, 142, 66, 0.55);
+            border-radius: 3px;
+            pointer-events: none;
+        }
+
+        /* Сургучная печать */
+        .wax-seal {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4));
+        }
+
+        .letter-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(22px, 3vw, 29px);
+            font-weight: 700;
+            color: #2b2112;
+            line-height: 1.25;
+            margin-bottom: 18px;
+        }
+
+        .letter-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(16px, 2.1vw, 19px);
+            font-weight: 600;
+            color: #3a2d19;
+            line-height: 1.45;
+            margin-bottom: 14px;
+        }
+
+        .letter-btn {
+            margin-top: 14px;
+            padding: 10px 24px;
+            font-size: 14px;
+        }
+
+        /* Нижняя часть конверта (карман) */
+        .envelope-bottom {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 330px;
+            background: linear-gradient(160deg, #5e2c2c 0%, #3d1919 55%, #2a1010 100%);
+            border-radius: 10px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.5), 0 20px 40px rgba(0,0,0,0.9);
+            z-index: 1;
+            overflow: hidden;
+            border: 2px solid #8a6242;
+        }
+
+        /* Золотые линии сгиба конверта */
+        .envelope-bottom::before,
+        .envelope-bottom::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 65%;
+            height: 100%;
+            border-top: 2px solid rgba(214, 168, 90, 0.65);
+            pointer-events: none;
+        }
+
+        .envelope-bottom::before {
+            left: -18%;
+            transform: rotate(28deg);
+            transform-origin: bottom left;
+        }
+
+        .envelope-bottom::after {
+            right: -18%;
+            transform: rotate(-28deg);
+            transform-origin: bottom right;
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 850px) {
+            .parchment {
+                padding: 40px 25px 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Сцена с открыткой на весь экран -->
+    <main class="stage">
+        <div class="particles" id="particles"></div>
+
+        <!-- ЭКРАН 1: СОВА С КОНВЕРТОМ -->
+        <div class="scene-1" id="scene1">
+            <div class="hero-text">
+                <h1 class="hero-title">ВОЛШЕБНОЕ РОЖДЕСТВО</h1>
+                <p class="hero-subtitle">Сова принесла письмо, а в нём - самые теплые пожелания и праздничное настроение!</p>
+                <button class="btn-gold" id="openLetterBtn">Открыть письмо</button>
+            </div>
+
+            <!-- Иллюстрация: Сова + Конверт (SVG) -->
+            <div class="owl-envelope-wrap">
+                <img src="sovaSconvertomOlw.png" alt="Сова с конвертом" class="sovaSconvertomOlw-img">
+            </div>
+        </div>
+
+        <!-- ЭКРАН 2: ОТКРЫТОЕ ПИСЬМО -->
+        <div class="scene-2" id="scene2">
+            <div class="letter-container">
+                <!-- Пергамент с текстом -->
+                <div class="parchment">
+                    <!-- Сургучная печать сверху -->
+                    <svg class="wax-seal" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="44" fill="#c99b49" stroke="#8c6827" stroke-width="4"/>
+                        <circle cx="50" cy="50" r="34" fill="none" stroke="#8c6827" stroke-width="2" stroke-dasharray="4,3"/>
+                        <text x="50" y="64" text-anchor="middle" fill="#4a3410" font-size="42" font-family="Cormorant Garamond, serif" font-weight="bold">A</text>
+                    </svg>
+
+                    <h2 class="letter-title">С новым годом<br>и Рождеством!</h2>
+                    
+                    <p class="letter-text">
+                        Пусть этот Новый год станет началом<br>
+                        новой волшебной главы в твоей жизни.
+                    </p>
+                    <p class="letter-text">
+                        Желаю, чтобы каждый день дарил<br>
+                        приятные сюрпризы, а все загаданные<br>
+                        желания обязательно сбывались.
+                    </p>
+                    <p class="letter-text">
+                        Пусть удача сопуствует во всех<br>
+                        делал, близкие всегда поддерживают и радуют,<br>
+                        а рядом всегда будут верные друзья,<br>
+                        любящие люди и тепло домашнего очага.
+                    </p>
+                    <p class="letter-text">
+                        Здоровья, вдохновления и смелости<br>
+                        для самых ярких начинаний!
+                    </p>
+                    <p class="letter-text">
+                        С Новым годом и Рождеством!
+                    </p>
+
+                    <button class="btn-gold letter-btn" id="routeBtn">Проложить маршрут в Новый год</button>
+                </div>
+
+                <!-- Нижняя часть конверта -->
+                <div class="envelope-bottom"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Генерация волшебных золотых/снежных частиц на фоне
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 35; i++) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            const size = Math.random() * 4 + 1.5;
+            p.style.width = `${size}px`;
+            p.style.height = `${size}px`;
+            p.style.left = `${Math.random() * 100}%`;
+            p.style.top = `${Math.random() * 100}%`;
+            p.style.animationDuration = `${Math.random() * 6 + 5}s`;
+            p.style.animationDelay = `${Math.random() * 5}s`;
+            particlesContainer.appendChild(p);
+        }
+
+        // Переключение между экраном "Сова с конвертом" и "Открытое письмо"
+        const openLetterBtn = document.getElementById('openLetterBtn');
+        const scene1 = document.getElementById('scene1');
+        const scene2 = document.getElementById('scene2');
+
+        openLetterBtn.addEventListener('click', () => {
+            scene1.classList.add('hidden');
+            scene2.classList.add('active');
+        });
+
+        // Реакция на кнопку "Проложить маршрут"
+        const routeBtn = document.getElementById('routeBtn');
+        routeBtn.addEventListener('click', () => {
+            alert('🎄 С Новым годом и Рождеством! Пусть этот год принесёт магию, удачу и исполнение желаний! ✨');
+        });
+    </script>
+</body>
+</html>
